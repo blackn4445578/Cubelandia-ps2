@@ -1,0 +1,29 @@
+name: Build Cubelandia PS2 ISO
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extrair projeto
+        run: unzip cubelandia_ps2_preparado.zip
+
+      - name: Compilar ISO
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -w /src/cubelandia \
+            ps2dev/ps2dev \
+            sh -lc 'apk add --no-cache make xorriso && make iso'
+
+      - name: Publicar ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: CUBELANDIA-PS2-ISO
+          path: cubelandia/CUBELANDIA.iso
