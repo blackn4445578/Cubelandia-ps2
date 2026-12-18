@@ -1,0 +1,24 @@
+name: Gerar ISO PS2
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ps2dev/ps2dev:latest
+    steps:
+      - name: Instalar ferramentas de ISO
+        run: apk add --no-cache make xorriso gmp mpfr4 mpc1
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+      - name: Compilar ELF e criar ISO
+        run: make clean && make iso
+      - name: Publicar ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: CUBELANDIA-PS2
+          path: CUBELANDIA.iso
+          if-no-files-found: error

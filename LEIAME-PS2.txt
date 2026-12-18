@@ -1,0 +1,54 @@
+CUBELANDIA — pacote de projeto para PS2
+
+IMPORTANTE / ESTADO REAL
+Este pacote foi organizado para facilitar a compilacao, mas nao foi possivel
+compilar ou testar o executavel em um ambiente PS2SDK/PCSX2/PS2 real nesta
+sessao. Portanto, nao seria correto prometer que todos os erros de codigo
+foram eliminados ou que a ISO ja funciona no OPL.
+
+O arquivo original declara recursos que ainda podem estar incompletos. A
+compilacao bem-sucedida nao garante que todos os sistemas do jogo estejam
+implementados ou funcionando.
+
+1. CRIAR O ZIP PELO TERMUX
+   - Extraia o arquivo recebido para uma pasta chamada cubelandia.
+   - Abra o Termux e execute:
+
+     termux-setup-storage
+     pkg update -y
+     pkg install zip unzip -y
+     cd /storage/emulated/0/Download
+     zip -r CUBELANDIA-PS2-SOURCE.zip cubelandia
+
+   Ajuste o caminho do cd conforme a pasta onde extraiu o projeto.
+   O ZIP sera criado na pasta Download.
+
+2. GERAR A ISO SEM COMPUTADOR (GitHub Actions)
+   - Crie um repositorio no GitHub.
+   - Envie TODO o conteudo desta pasta para a raiz do repositorio.
+   - O workflow .github/workflows/iso.yml executa a compilacao.
+   - Abra a aba Actions, entre na execucao mais recente.
+   - Se aparecer verde (Success), abra Artifacts e baixe CUBELANDIA-PS2.
+   - Extraia o arquivo baixado: dentro deve estar CUBELANDIA.iso.
+
+3. TESTAR
+   - Primeiro teste a ISO no PCSX2, se possivel.
+   - Depois copie a ISO para a pasta CD do dispositivo USB usado pelo OPL.
+   - No OPL, atualize a lista de jogos.
+   - Uma tela branca, travamento ou jogo ausente significa que a ISO ainda
+     precisa de depuracao; nao significa que basta renomear o arquivo.
+
+4. LIMITACOES DO TERMUX
+   O Termux pode compactar, extrair e enviar o codigo ao GitHub. O Termux
+   Android comum nao inclui o PS2SDK/gsKit pronto e nao gera uma ISO PS2
+   compilando apenas com zip. A compilacao deste pacote e feita no workflow
+   PS2Dev do GitHub.
+
+5. COMO LER ERROS
+   Se o workflow falhar, abra Actions > execucao > etapa "Compilar ELF e criar ISO"
+   e copie o PRIMEIRO erro completo (a primeira linha que contem error: e
+   algumas linhas acima). Envie esse log para corrigir a causa real.
+
+CONTROLES E SISTEMAS
+Consulte as descricoes no codigo e nos menus. Os controles podem divergir
+entre a documentacao antiga e o mapeamento atual dentro do jogo.

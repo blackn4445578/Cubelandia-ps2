@@ -1,0 +1,1 @@
+COMO CRIAR BLOCOS: edite MODS.TXT (ate 64 blocos) e gere a ISO de novo.

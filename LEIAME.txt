@@ -1,0 +1,88 @@
+CUBELANDIA - base inicial (ainda nao compilada nem testada)
+
+GERAR A ISO (com Docker instalado), dentro desta pasta:
+docker run --rm -v "$PWD:/src" -w /src ps2dev/ps2dev sh -c "apk add make xorriso gmp mpfr4 mpc1 && make iso"
+
+No Windows (PowerShell), use ${PWD} no lugar de $PWD.
+
+OPL: copie CUBELANDIA.iso para a pasta CD do pendrive/HD/SMB.
+Teste antes no PCSX2.
+
+CONTROLES: analogicos andam e olham, X pula, Quadrado quebra,
+Circulo coloca, L1/R1 trocam bloco, START no controle 2 entra.
+SELECT (controle 1) salva no Memory Card do slot 1; quadrado verde = salvou.
+
+PASSO 2: menu com as setas, X confirma, esquerda/direita mudam semente e modo.
+START pausa (salvar fica no menu de pausa; SELECT nao salva mais).
+Criativo: blocos ilimitados, X sobe, R2 desce.
+Sobrevivencia: so coloca blocos que voce coletou.
+Saves do passo 1 nao abrem nesta versao.
+
+PASSO 3 (sobrevivencia): segure Quadrado para minerar; Triangulo abre inventario/crafting
+(setas escolhem, X fabrica); R2 come fruta (cai de folhas). Quedas e fome tiram vida;
+morrer apaga o inventario. Pedra e tijolo so sao coletados com picareta.
+Saves anteriores nao abrem nesta versao.
+
+PASSO 4: 24 blocos; picareta, machado, pa e espada (niveis 1-4); armaduras (niveis 1-3,
+a primeira usa couro dos animais); animais de dia e noite, monstros so a noite na
+sobrevivencia; Quadrado ataca. Saves anteriores nao abrem nesta versao.
+
+PASSO 5: 3 espacos de mundo (esquerda/direita no menu); biomas de planicie, neve e deserto;
+ate 4 jogadores (multitap) com 4 personagens proprios; 9 criaturas.
+Outros jogadores entram com START. Saves anteriores nao abrem nesta versao.
+NOVO MUNDO seguido de SALVAR substitui o mundo do espaco escolhido.
+
+NAO INCLUIDO: sons e musica, dimensoes extras, estruturas/vilas, encantamentos,
+agua/lava, arco, pesca, plantacao, reproducao, baus, fornalha, configuracoes.
+
+PASTAS: engine (base e raios), world (mundo), graphics (fonte e desenho), player (fisica e jogador),
+crafting, mobs, menus (tela e HUD), save (Memory Card).
+SEMENTE: ALEATORIA por padrao em cada mundo novo; o numero aparece na pausa.
+AUDIO E ARTE: sons/ (3 musicas, 5 efeitos), textures/, models/, ferramentas/gerar.py recria sons e texturas.
+
+MUNDO INFINITO: 7 biomas, 8 espacos de mundo, ate 20000 blocos alterados por mundo.
+Saves anteriores nao abrem nesta versao.
+
+MUNDO INFINITO: 7 biomas, 8 espacos de mundo, ate 20000 blocos alterados por mundo.
+Saves anteriores nao abrem nesta versao.
+
+CONTROLES NOVOS (substituem os anteriores):
+R2 atacar/minerar | L2 colocar | X pular (criativo: subir) | Bolinha descer (criativo)
+Quadrado comer | Triangulo inventario | L1/R1 trocar bloco | START pausar/entrar
+Saves anteriores nao abrem nesta versao.
+SONS: rode ferramentas/gerar.py (texturas) e depois ferramentas/gerar_sons.py para recriar. Saves anteriores nao abrem.
+
+539 blocos (27 base + 512 decorativos) + mods/. Setas esquerda/direita pulam 16 blocos.
+10 materiais de equipamento. Saves anteriores nao abrem.
+
+SISTEMAS: SELECT escolhe o bloco de sistema; L2 usa alavanca, bancada e forno.
+Alavanca -> cabo -> lampada ou portao (blocos encostados). Saves anteriores nao abrem.
+
+CONTROLES ATUAIS (remapeaveis em CONTROLES no menu):
+Analogicos andam/olham | L3 correr | R3 ou baixo: camera | X pular (criativo: 2 toques voa)
+Bolinha agachar/descer | R2 atacar | L2 colocar/usar | L1/R1 item | Triangulo inventario
+Quadrado criar | Cima comer | Esq/Dir pulam 16 blocos | SELECT moveis e sistemas
+Cama marca o renascimento. Bau guarda/retira. PORTAL ESTELAR (3 diamantes) leva ao chefe.
+Saves anteriores nao abrem.
+
+CRITICO: pule e ataque na descida (dano dobrado, arma cravada). Saves anteriores nao abrem.
+
+GRAFICOS: imagem suave (cores misturadas), ceu com sol/lua/nuvens, sangue jorrando.
+QUALIDADE no menu: ALTA, MEDIA, BAIXA (BAIXA = mais fps).
+
+NOVO: menu com mundo ao fundo e botoes; inventario em grade 9 colunas com barra rapida de 9 slots
+(L1/R1 trocam o slot; X no inventario poe o item no slot; L2/R2 viram a pagina);
+tela dividida: 1 inteira, 2 meia-tela, 3 uma em cima e duas embaixo, 4 quadrantes;
+natacao, corrida (segure L3), shaders (vinheta, sol, agua) liga/desliga no menu.
+Saves anteriores podem nao abrir.
+
+MULTIPLAYER: menu JOGAR MULTIPLAYER mostra a sala. Cada controle conectado segura X por 5 segundos
+para entrar (o jogador 1 ja entra). START comeca um mundo novo, SELECT continua o salvo.
+Durante o jogo, outros controles tambem entram segurando X por 5 segundos.
+
+PASTAS NA ISO: MUSICA (16 trilhas: menu, 7 de dia, 7 de noite, chefe), SONS (efeitos), MODS (MODS.TXT).
+Novo: AJUDA, CREDITOS, salvamento automatico, contador de dias.
+
+IMAGEM: imagens/CAPA.RAW e o fundo da tela inicial (iso/IMAGENS). Pasta ART/ vai no pen drive para o OPL.
+
+QUALIDADE AUTO (padrao): o jogo ajusta o tamanho do pixel sozinho para manter o fps. Sangue em maior quantidade.
